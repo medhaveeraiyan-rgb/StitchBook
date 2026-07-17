@@ -3,6 +3,9 @@ from app.api import tailor, customer, family_member, measurement, order
 from app.api import payment
 from app.api import order_image
 from app.api import dashboard
+from fastapi.middleware.cors import CORSMiddleware
+from app.core.config import settings
+from app.core.exceptions import register_exception_handlers
 
 app = FastAPI(
     title="StitchBook API",
@@ -17,6 +20,16 @@ app.include_router(order.router)
 app.include_router(payment.router)
 app.include_router(order_image.router)
 app.include_router(dashboard.router)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.CORS_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+register_exception_handlers(app)
 
 @app.get("/")
 def read_root():
