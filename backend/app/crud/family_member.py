@@ -12,10 +12,12 @@ def create_family_member(
 ) -> FamilyMember:
     db_family_member = FamilyMember(
         customer_id=family_member_in.customer_id,
-        name=family_member_in.name,
+        full_name=family_member_in.full_name,
         gender=family_member_in.gender,
-        age=family_member_in.age,
+        relation=family_member_in.relation,
+        notes=family_member_in.notes,
     )
+
     db.add(db_family_member)
     db.commit()
     db.refresh(db_family_member)

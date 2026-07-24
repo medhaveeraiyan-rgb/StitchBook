@@ -5,9 +5,10 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class FamilyMemberBase(BaseModel):
-    name: str = Field(min_length=1, max_length=100)
-    gender: str = Field(pattern="^(Male|Female|Other)$")
-    age: int | None = Field(default=None, ge=0)
+    full_name: str = Field(min_length=1, max_length=100)
+    gender: str | None = Field(default=None, pattern="^(male|female|other)$")
+    relation: str | None = Field(default=None, max_length=100)
+    notes: str | None = Field(default=None)
 
 
 class FamilyMemberCreate(FamilyMemberBase):
@@ -15,9 +16,10 @@ class FamilyMemberCreate(FamilyMemberBase):
 
 
 class FamilyMemberUpdate(BaseModel):
-    name: str | None = Field(default=None, min_length=1, max_length=100)
-    gender: str | None = Field(default=None, pattern="^(Male|Female|Other)$")
-    age: int | None = Field(default=None, ge=0)
+    full_name: str | None = Field(default=None, min_length=1, max_length=100)
+    gender: str | None = Field(default=None, pattern="^(male|female|other)$")
+    relation: str | None = Field(default=None, max_length=100)
+    notes: str | None = Field(default=None)
 
 
 class FamilyMemberOut(FamilyMemberBase):
